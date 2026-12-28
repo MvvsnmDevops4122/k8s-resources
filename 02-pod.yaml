@@ -1,0 +1,18 @@
+# Kubernetes API version
+apiVersion: v1  # Core API group
+
+# Kubernetes resource type
+kind: Pod
+
+# Pod metadata
+metadata:
+  name: nginx  # Pod name
+
+# Pod specification
+spec:
+  # Create containers inside the Pod
+  containers:
+    - name: nginx        # Container name
+      image: nginx:1.26  # Container image and version
+      ports:
+        - containerPort: 80  # Application port inside the container

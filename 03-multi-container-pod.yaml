@@ -1,0 +1,23 @@
+# Kubernetes API version
+apiVersion: v1  # Core API group
+
+# Kubernetes resource type
+kind: Pod
+
+# Pod metadata
+metadata:
+  name: multi-container-pod  # Pod name
+  namespace: roboshop # Name space
+
+# Pod specification
+spec:
+  # Create containers inside the Pod
+  containers:
+    - name: nginx        # Container name
+      image: nginx:1.26  # Container image and version
+      ports:
+        - containerPort: 80  # Application port inside the container
+
+    - name: almalinux       # Container name
+      image: almalinux:9  # Container image and version
+      command: ["sleep", "300"]

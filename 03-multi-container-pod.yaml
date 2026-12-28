@@ -7,17 +7,19 @@ kind: Pod
 # Pod metadata
 metadata:
   name: multi-container-pod  # Pod name
-  namespace: roboshop # Name space
+  namespace: roboshop         # Namespace name
 
 # Pod specification
 spec:
-  # Create containers inside the Pod
+  # Containers running inside the Pod
   containers:
-    - name: nginx        # Container name
-      image: nginx:1.26  # Container image and version
+    # First container - Nginx
+    - name: nginx
+      image: nginx:1.26  # Nginx image and version
       ports:
-        - containerPort: 80  # Application port inside the container
+        - containerPort: 80  # Application port
 
-    - name: almalinux       # Container name
-      image: almalinux:9  # Container image and version
-      command: ["sleep", "300"]
+    # Second container - AlmaLinux
+    - name: almalinux
+      image: almalinux:9  # AlmaLinux image and version
+      command: ["sleep", "300"]  # Keep the container running for 300 seconds

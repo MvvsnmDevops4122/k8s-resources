@@ -1,0 +1,26 @@
+# Kubernetes API version
+apiVersion: v1  # Core API group
+
+# Kubernetes resource type
+kind: Pod
+
+# Pod metadata
+metadata:
+  name: label-demo-pod  # Pod name
+  namespace: roboshop   # Namespace name
+
+  # Labels attached to the Pod
+  labels:
+    project: roboshop          # Project name
+    environment: dev           # Environment
+    team: devops               # Team name
+    tier: frontend-tier        # Application tier
+
+# Pod specification
+spec:
+  # Containers running inside the Pod
+  containers:
+    - name: nginx        # Container name
+      image: nginx:1.26  # Container image and version
+      ports:
+        - containerPort: 80  # Application port

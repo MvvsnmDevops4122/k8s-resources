@@ -6,7 +6,7 @@ kind: Pod
 
 # Pod metadata
 metadata:
-  name: nginx
+  name: demo-configmap-pod
   namespace: roboshop
 
 # Pod specification

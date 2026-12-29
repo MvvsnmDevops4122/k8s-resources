@@ -1,0 +1,25 @@
+# Kubernetes API version
+apiVersion: v1
+
+# Kubernetes resource type
+kind: Pod
+
+# Pod metadata
+metadata:
+  name: nginx
+  namespace: roboshop
+
+# Pod specification
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.26
+
+      # Container port
+      ports:
+        - containerPort: 80
+
+      # Load all ConfigMap values as environment variables
+      envFrom:
+        - configMapRef:
+            name: course-info

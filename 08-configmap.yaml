@@ -1,0 +1,17 @@
+# Kubernetes API version
+apiVersion: v1
+
+# Kubernetes resource type
+kind: ConfigMap
+
+# ConfigMap metadata
+metadata:
+  name: course-info
+  namespace: roboshop
+
+# Configuration data in key-value pairs
+data:
+  course: kubernetes
+  trainer: satya
+  duration: "30Hrs"
+  is_live: "yes"

@@ -1,0 +1,36 @@
+# Kubernetes API version
+apiVersion: v1
+
+# Resource type
+kind: Service
+
+metadata:
+  name: nginx-service
+
+spec:
+  type: LoadBalancer       # Exposes application through a load balancer
+
+  selector:
+    app: nginx             # Selects Pods with label app=nginx
+
+  ports:
+    - protocol: TCP
+      port: 80             # Service port
+      targetPort: 80       # Application port inside the Pod
+
+---
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: nginx-pod
+  labels:
+    app: nginx             # Matches the Service selector
+
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.26
+      ports:
+        - containerPort: 80  # Port where Nginx listens

@@ -10,15 +10,16 @@ metadata:
 
 # Service specification
 spec:
-  type: NodePort
+  type: NodePort       # Exposes the Service on each node
   selector:
-    app: nginx  # Selects Pods with the label app=nginx
+    app: nginx         # Selects Pods with label app=nginx
 
   # Service port configuration
   ports:
-    - protocol: TCP     # Communication protocol
-      port: 80          # Service port that receives incoming traffic
-      targetPort: 80    # Port on which the application runs inside the Pod(Destination)
+    - protocol: TCP
+      port: 80         # Service port
+      targetPort: 80   # Application port inside the Pod
+      nodePort: 30080  # Port exposed on each node
 
 ---
 
@@ -30,14 +31,14 @@ kind: Pod
 
 # Pod metadata
 metadata:
-  name: nginx-pod  # Pod name
+  name: nginx-pod      # Pod name
   labels:
-    app: nginx     # Label used by the Service selector
+    app: nginx         # Label matched by the Service selector
 
 # Pod specification
 spec:
   containers:
-    - name: nginx          # Container name
-      image: nginx:1.26    # Nginx container image
+    - name: nginx
+      image: nginx:1.26
       ports:
-        - containerPort: 80  # Port exposed by the container
+        - containerPort: 80  # Port where Nginx listens

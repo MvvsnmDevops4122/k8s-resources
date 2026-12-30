@@ -1,0 +1,32 @@
+# Kubernetes API version
+apiVersion: apps/v1
+
+# Kubernetes resource type
+kind: ReplicaSet
+
+# ReplicaSet metadata
+metadata:
+  name: nginx-rs  # ReplicaSet name
+
+# ReplicaSet specification
+spec:
+  replicas: 3  # Desired number of Pod replicas
+
+  # Pod selector configuration
+  selector:
+    matchLabels:
+      app: nginx-application  # Selects Pods with this label
+
+  # Pod template
+  template:
+    metadata:
+      labels:
+        app: nginx-application  # Label assigned to created Pods
+
+    # Pod specification
+    spec:
+      containers:
+        - name: nginx          # Container name
+          image: nginx:1.26    # Nginx container image
+          ports:
+            - containerPort: 80  # Container application port

@@ -1,0 +1,35 @@
+# Kubernetes API version
+apiVersion: apps/v1
+
+# Kubernetes resource type
+kind: Deployment
+
+# Deployment metadata
+metadata:
+  name: nginx-deploy
+
+# Deployment specification
+spec:
+  # Select Pods using labels
+  selector:
+    matchLabels:
+      app: nginx
+      env: dev
+
+  # Pod template
+  template:
+    metadata:
+      # Labels assigned to Pods
+      labels:
+        app: nginx
+        env: dev
+
+    # Container specification
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.28
+
+          # Container port
+          ports:
+            - containerPort: 80

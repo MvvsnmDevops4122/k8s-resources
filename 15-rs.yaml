@@ -15,7 +15,7 @@ spec:
   # Pod selector configuration
   selector:
     matchLabels:
-      app: nginx-application  # Selects Pods with this label
+      app: nginx-application  # # Selects Pods with this label (Immutable after creation)
 
   # Pod template
   template:
@@ -27,6 +27,6 @@ spec:
     spec:
       containers:
         - name: nginx          # Container name
-          image: nginx:1.26    # Nginx container image
+          image: nginx    # Nginx container image
           ports:
             - containerPort: 80  # Container application port

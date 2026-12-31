@@ -10,6 +10,8 @@ metadata:
 
 # Deployment specification
 spec:
+  # Desired number of Pod replicas
+  replicas: 3
   # Select Pods using labels
   selector:
     matchLabels:

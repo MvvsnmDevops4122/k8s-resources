@@ -1,0 +1,51 @@
+apiVersion: apps/v1                         # Kubernetes API version
+kind: DaemonSet                             # Ensures one Pod runs on each eligible Node
+metadata:
+  name: fluentd-elasticsearch               # DaemonSet name
+  namespace: kube-system                    # Namespace where DaemonSet is created
+  labels:
+    k8s-app: fluentd-logging                # Label for identifying the application
+spec:
+  selector:
+    matchLabels:
+      name: fluentd-elasticsearch           # Selects Pods with this label
+  template:
+    metadata:
+      labels:
+        name: fluentd-elasticsearch         # Label assigned to created Pods
+    spec:
+      tolerations:                          # Allows Pods to run on tainted Nodes
+        # Allow the DaemonSet Pod to run on control plane Nodes
+        # Remove these tolerations if control plane Nodes should not run Pods
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+        - key: node-role.kubernetes.io/master
+          operator: Exists
+          effect: NoSchedule
+
+      containers:
+        - name: fluentd-elasticsearch       # Container name
+          image: quay.io/fluentd_elasticsearch/fluentd:v5.0.1  # Fluentd container image
+          resources:                        # Container resource requirements
+            limits:
+              memory: 200Mi                 # Maximum memory allowed
+            requests:
+              cpu: 100m                     # Minimum CPU requested
+              memory: 200Mi                 # Minimum memory requested
+
+          # Mount the host's /var/log directory inside the container
+          volumeMounts:
+            - name: varlog                  # Volume name
+              mountPath: /var/log           # Mount location inside the container
+
+      # Priority class can be configured to allow the Pod to preempt lower-priority Pods
+      # priorityClassName: important
+
+      terminationGracePeriodSeconds: 30     # Time given to the container to terminate gracefully
+
+      # Create a hostPath volume to access the Node's /var/log directory
+      volumes:
+        - name: varlog                      # Volume name
+          hostPath:
+            path: /var/log                  # Log directory path on the Kubernetes Node
